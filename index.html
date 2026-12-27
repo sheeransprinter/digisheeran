@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DIGISHEERAN — 3D Digital Marketing &amp; Growth Studio by DG Shiran</title>
+  <meta name="description" content="DIGISHEERAN is a futuristic 3D digital marketing agency founded by DG Shiran, merging WebGL creative direction with algorithmic performance growth." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Three.js Import Map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Film Grain & Custom Cursor -->
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+
+  <!-- Fixed WebGL 3D Stage -->
+  <canvas id="webgl-stage" aria-hidden="true"></canvas>
+  <div id="webgl-vignette" aria-hidden="true"></div>
+
+  <!-- Preloader -->
+  <div id="loader">
+    <div class="loader-mark">DIGISHEERAN</div>
+    <div class="loader-bar"><span></span></div>
+    <div class="loader-pct">000%</div>
+  </div>
+
+  <!-- Sticky Glassmorphic Navbar (Fades in after Hero) -->
+  <nav id="brandnav" aria-label="Primary Navigation">
+    <a href="#hero" class="brand-mark"><span class="dot"></span>DIGISHEERAN</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#process">Process</a>
+      <a href="#work">Work</a>
+      <a href="#results">Results</a>
+    </div>
+    <div class="nav-cta-wrap">
+      <a href="#contact" class="btn-magnetic">Start a Project</a>
+    </div>
+    <button class="mobile-menu-btn" aria-label="Open menu">MENU</button>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-drawer">
+    <button class="close-drawer">CLOSE ✕</button>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#expertise">Expertise</a>
+    <a href="#process">Process</a>
+    <a href="#work">Portfolio</a>
+    <a href="#results">Results</a>
+    <a href="#contact" class="btn-primary">Start a Project</a>
+  </div>
+
+  <!-- Right-Edge Chapter Progress Rail -->
+  <aside id="chapter-rail" aria-label="Section Progress">
+    <a href="#hero" class="rail-dot active"><span class="label">01 Core</span><i></i></a>
+    <a href="#about" class="rail-dot"><span class="label">02 Vision</span><i></i></a>
+    <a href="#services" class="rail-dot"><span class="label">03 Services</span><i></i></a>
+    <a href="#expertise" class="rail-dot"><span class="label">04 Stack</span><i></i></a>
+    <a href="#process" class="rail-dot"><span class="label">05 Process</span><i></i></a>
+    <a href="#why-us" class="rail-dot"><span class="label">06 Edge</span><i></i></a>
+    <a href="#work" class="rail-dot"><span class="label">07 Work</span><i></i></a>
+    <a href="#results" class="rail-dot"><span class="label">08 Results</span><i></i></a>
+    <a href="#testimonials" class="rail-dot"><span class="label">09 Voices</span><i></i></a>
+    <a href="#contact" class="rail-dot"><span class="label">10 Contact</span><i></i></a>
+  </aside>
+
+  <main>
+    <!-- 01. HERO SECTION (Pinned 3D Scroll Stage) -->
+    <section id="hero">
+      <div class="hero-sticky">
+        <div class="hero-topbar">
+          <a href="#hero" class="brand-mark"><span class="dot"></span>DIGISHEERAN</a>
+          <div class="hero-status"><span class="pulse"></span>DIGITAL GROWTH LAB // EST. BY DG SHIRAN</div>
+        </div>
+
+        <div class="hero-center">
+          <p class="hero-eyebrow">01 // NEXT-GEN DIGITAL MARKETING AGENCY</p>
+          <h1 class="hero-title">DIGISHEERAN</h1>
+          <p class="hero-sub">
+            We engineer futuristic brand worlds, interactive 3D flagships, and compounding acquisition systems that turn attention into category dominance.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn-primary">Initiate Growth →</a>
+            <a href="#work" class="btn-magnetic">Explore Case Studies</a>
+          </div>
+        </div>
+
+        <!-- Scroll Beat 2 inside Pinned Hero -->
+        <div class="hero-beat-2">
+          <div class="hero-beat-2-inner">
+            <p class="kicker">CREATIVE INTELLIGENCE</p>
+            <h2>Where <span class="accent-text">3D Craft</span> Meets Performance ROI.</h2>
+            <p class="lead">Scroll deeper to enter the DIGISHEERAN growth architecture.</p>
+          </div>
+        </div>
+
+        <div class="hero-bottom">
+          <div class="scroll-cue">
+            <span class="line"></span>
+            <span>Scroll to Explore</span>
+          </div>
+          <div class="hero-coords">SYS.SCROLL // 00000PX</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. ABOUT US -->
+    <section id="about">
+      <div class="kicker" data-reveal>02 // ABOUT DIGISHEERAN</div>
+      <h2 class="about-manifesto" data-reveal>
+        Ordinary marketing fades. <span class="accent-text">Experiences compound.</span>
+      </h2>
+
+      <div class="about-grid">
+        <div class="glass-panel about-card" data-reveal>
+          <p class="kicker">THE VISION</p>
+          <h3 style="font-size: clamp(26px, 3vw, 40px); margin-bottom: 18px;">
+            Built for brands that refuse to look like everyone else.
+          </h3>
+          <p class="lead" style="font-size: 16px;">
+            Founded by <strong>DG Shiran</strong>, DIGISHEERAN exists at the intersection of cinema-grade 3D design and quantitative growth marketing. We replace noisy templates with high-converting digital flagships and precision media engines.
+          </p>
+
+          <div class="founder-badge">
+            <div class="founder-avatar">DG</div>
+            <div class="founder-meta">
+              <strong>DG Shiran</strong>
+              <span>Founder &amp; Creative Growth Architect</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-pillars" data-reveal>
+          <div class="pillar-box">
+            <div class="num">01 //</div>
+            <h4>Futuristic Craft</h4>
+            <p>WebGL, spatial motion, and tactile interfaces that command instant authority.</p>
+          </div>
+          <div class="pillar-box">
+            <div class="num">02 //</div>
+            <h4>Algorithmic Scale</h4>
+            <p>Every creative asset is engineered against conversion telemetry and ROAS targets.</p>
+          </div>
+          <div class="pillar-box">
+            <div class="num">03 //</div>
+            <h4>Full-Funnel Velocity</h4>
+            <p>From first-impression 3D hooks to frictionless checkout and retention loops.</p>
+          </div>
+          <div class="pillar-box">
+            <div class="num">04 //</div>
+            <h4>Zero Fluff</h4>
+            <p>Transparent dashboards, weekly creative sprints, and measurable pipeline impact.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. SERVICES (Interactive Capability Matrix) -->
+    <section id="services">
+      <div class="kicker" data-reveal>03 // CAPABILITIES</div>
+      <h2 class="section-title" data-reveal>Interactive <span class="accent-text">Service Matrix</span></h2>
+
+      <div class="services-layout">
+        <div class="service-list" data-reveal>
+          <div class="service-item active" tabindex="0">
+            <div class="service-head">
+              <span class="idx">01</span>
+              <h3>Performance Marketing &amp; Paid Media</h3>
+              <span class="arrow">↗</span>
+            </div>
+          </div>
+          <div class="service-item" tabindex="0">
+            <div class="service-head">
+              <span class="idx">02</span>
+              <h3>Brand Identity &amp; 3D Creative Direction</h3>
+              <span class="arrow">↗</span>
+            </div>
+          </div>
+          <div class="service-item" tabindex="0">
+            <div class="service-head">
+              <span class="idx">03</span>
+              <h3>SEO &amp; Organic Growth Architecture</h3>
+              <span class="arrow">↗</span>
+            </div>
+          </div>
+          <div class="service-item" tabindex="0">
+            <div class="service-head">
+              <span class="idx">04</span>
+              <h3>Conversion-Focused Web &amp; 3D Flagships</h3>
+              <span class="arrow">↗</span>
+            </div>
+          </div>
+          <div class="service-item" tabindex="0">
+            <div class="service-head">
+              <span class="idx">05</span>
+              <h3>Social Media &amp; Viral Content Systems</h3>
+              <span class="arrow">↗</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-panel service-spotlight-stage animate" data-reveal>
+          <div class="spotlight-glow"></div>
+          <div>
+            <p class="kicker" id="srv-code">SRV // 01</p>
+            <h3 id="srv-title" style="font-size: clamp(24px, 2.5vw, 34px); margin-bottom: 14px;">
+              Performance Marketing &amp; Paid Media
+            </h3>
+            <p class="lead" id="srv-desc" style="font-size: 15px;"></p>
+          </div>
+
+          <svg class="telemetry-svg" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true">
+            <path class="telemetry-path" d="M 0 75 Q 60 75, 95 45 T 195 55 T 295 20 T 400 12" />
+          </svg>
+
+          <div class="service-tags" id="srv-tags"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. OUR EXPERTISE (Exploded 3D Strategy Stack) -->
+    <section id="expertise">
+      <div class="kicker" data-reveal>04 // OUR EXPERTISE</div>
+      <h2 class="section-title" data-reveal>The 4-Layer <span class="accent-text">Growth Stack</span></h2>
+
+      <div class="expertise-stack">
+        <div class="stack-layer" data-reveal>
+          <div class="layer-num">LAYER 01 // INTELLIGENCE</div>
+          <h3>Data &amp; Market Telemetry</h3>
+          <p>Audience clustering, unit-economics modeling, and multi-touch attribution before a single dollar is spent.</p>
+          <div class="spec-callout">GA4 · Server-Side CAPI · Cohort Modeling</div>
+        </div>
+
+        <div class="stack-layer" data-reveal>
+          <div class="layer-num">LAYER 02 // CREATIVE</div>
+          <h3>3D &amp; Motion Systems</h3>
+          <p>Scroll-stopping WebGL visuals, kinetic typography, and modular video hooks engineered for thumb-stop rates.</p>
+          <div class="spec-callout">Three.js · GSAP · High-Velocity Hooks</div>
+        </div>
+
+        <div class="stack-layer" data-reveal>
+          <div class="layer-num">LAYER 03 // DISTRIBUTION</div>
+          <h3>Omnichannel Acquisition</h3>
+          <p>Synchronized paid social, search intent capture, and organic creator ecosystems compounding together.</p>
+          <div class="spec-callout">Meta · Google · TikTok · Programmatic</div>
+        </div>
+
+        <div class="stack-layer" data-reveal>
+          <div class="layer-num">LAYER 04 // CONVERSION</div>
+          <h3>CRO &amp; Retention Loops</h3>
+          <p>Sub-second landing experiences, A/B split testing, and automated lifecycle flows that maximize LTV.</p>
+          <div class="spec-callout">LTV Expansion · Funnel Split-Testing</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. OUR PROCESS (Energy Pulse Timeline) -->
+    <section id="process">
+      <div class="kicker" data-reveal>05 // OUR PROCESS</div>
+      <h2 class="section-title" data-reveal>From Signal <span class="accent-text">to Scale</span></h2>
+
+      <div class="process-track">
+        <div class="process-line-bg"></div>
+        <div class="process-line-pulse"></div>
+
+        <div class="process-step active" data-reveal>
+          <div class="process-node"></div>
+          <div class="step-tag">PHASE 01 // AUDIT &amp; SIGNAL</div>
+          <h3>Deep-Dive Diagnostic</h3>
+          <p>We dissect your current funnel, ad account history, unit economics, and competitor positioning to locate hidden leverage.</p>
+        </div>
+
+        <div class="process-step" data-reveal>
+          <div class="process-node"></div>
+          <div class="step-tag">PHASE 02 // ARCHITECTURE</div>
+          <h3>Growth Blueprint &amp; 3D Direction</h3>
+          <p>We map out the full-funnel media plan alongside a bespoke visual and interactive creative direction.</p>
+        </div>
+
+        <div class="process-step" data-reveal>
+          <div class="process-node"></div>
+          <div class="step-tag">PHASE 03 // PRODUCTION</div>
+          <h3>Creative &amp; WebGL Engineering</h3>
+          <p>Our designers, 3D motion artists, and developers build high-converting landing flagships and ad creative matrices.</p>
+        </div>
+
+        <div class="process-step" data-reveal>
+          <div class="process-node"></div>
+          <div class="step-tag">PHASE 04 // VELOCITY</div>
+          <h3>Launch, Test &amp; Compound</h3>
+          <p>We deploy across channels, prune underperformers within 72 hours, and aggressively scale winning creative angles.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. WHY CHOOSE US (Perspective Grid Horizon) -->
+    <section id="why-us">
+      <div class="perspective-floor" aria-hidden="true"></div>
+      <div class="why-inner">
+        <div class="kicker" data-reveal>06 // WHY DIGISHEERAN</div>
+        <h2 class="section-title" data-reveal>Built for <span class="accent-text">Unfair Advantage</span></h2>
+
+        <div class="why-grid">
+          <div class="glass-panel why-item" data-reveal>
+            <div class="why-code">ADV // 01</div>
+            <h3>Studio Aesthetics, Quant Rigor</h3>
+            <p>Most agencies are either pretty or analytical. DIGISHEERAN fuses award-caliber 3D design with hardcore performance math.</p>
+          </div>
+
+          <div class="glass-panel why-item" data-reveal>
+            <div class="why-code">ADV // 02</div>
+            <h3>Rapid 14-Day Sprint Cycles</h3>
+            <p>No 3-month onboarding delays. We ship testable campaigns, landing upgrades, and fresh creative every two weeks.</p>
+          </div>
+
+          <div class="glass-panel why-item" data-reveal>
+            <div class="why-code">ADV // 03</div>
+            <h3>Direct Founder Partnership</h3>
+            <p>Work directly with DG Shiran and senior strategists—never handed off to junior account coordinators.</p>
+          </div>
+
+          <div class="glass-panel why-item" data-reveal>
+            <div class="why-code">ADV // 04</div>
+            <h3>Radical ROI Transparency</h3>
+            <p>Live revenue-first reporting tied to net margin, CAC payback, and pipeline velocity—zero vanity metrics.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07. PROJECTS / PORTFOLIO (3D Tilt Showcase) -->
+    <section id="work">
+      <div class="kicker" data-reveal>07 // SELECTED WORKS</div>
+      <h2 class="section-title" data-reveal>Flagship <span class="accent-text">Case Studies</span></h2>
+
+      <div class="work-grid">
+        <article class="project-card featured" data-reveal>
+          <div class="project-visual" style="background: radial-gradient(circle at 30% 30%, rgba(0,240,255,0.28), #08090f 70%);">
+            <div class="project-visual-art" style="display:flex;align-items:center;justify-content:center;">
+              <svg width="160" height="160" viewBox="0 0 160 160" fill="none">
+                <circle cx="80" cy="80" r="56" stroke="#00F0FF" stroke-opacity="0.6" stroke-width="1.5"/>
+                <circle cx="80" cy="80" r="36" stroke="#7B61FF" stroke-opacity="0.8" stroke-width="1.5" stroke-dasharray="6 6"/>
+                <polygon points="80,34 120,104 40,104" stroke="#F5F7FA" stroke-opacity="0.7" stroke-width="1.5" fill="rgba(0,240,255,0.08)"/>
+              </svg>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta"><span>AETHERIX AUDIO</span><span>4.9x ROAS</span></div>
+            <h3>Spatial Audio Launch</h3>
+            <p>3D scroll-driven product launch paired with 36 modular paid social creative hooks.</p>
+          </div>
+        </article>
+
+        <article class="project-card compact" data-reveal>
+          <div class="project-visual" style="background: radial-gradient(circle at 70% 30%, rgba(123,97,255,0.3), #08090f 70%);">
+            <div class="project-visual-art" style="display:flex;align-items:center;justify-content:center;">
+              <svg width="150" height="150" viewBox="0 0 150 150" fill="none">
+                <rect x="30" y="30" width="90" height="90" rx="16" stroke="#7B61FF" stroke-width="1.5" transform="rotate(15 75 75)"/>
+                <rect x="42" y="42" width="66" height="66" rx="10" stroke="#00F0FF" stroke-width="1.5" transform="rotate(-12 75 75)"/>
+              </svg>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta"><span>VORTEX CLOUD</span><span>+310% DEMOS</span></div>
+            <h3>Enterprise SaaS Engine</h3>
+            <p>Interactive B2B architecture flagship + precision ABM and programmatic SEO.</p>
+          </div>
+        </article>
+
+        <article class="project-card compact" data-reveal>
+          <div class="project-visual" style="background: radial-gradient(circle at 40% 70%, rgba(255,184,0,0.22), #08090f 70%);">
+            <div class="project-visual-art" style="display:flex;align-items:center;justify-content:center;">
+              <svg width="150" height="150" viewBox="0 0 150 150" fill="none">
+                <ellipse cx="75" cy="75" rx="58" ry="24" stroke="#FFB800" stroke-opacity="0.7" stroke-width="1.5" transform="rotate(30 75 75)"/>
+                <ellipse cx="75" cy="75" rx="58" ry="24" stroke="#00F0FF" stroke-opacity="0.7" stroke-width="1.5" transform="rotate(-30 75 75)"/>
+                <circle cx="75" cy="75" r="10" fill="#00F0FF"/>
+              </svg>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta"><span>SOLARIS LABS</span><span>42M+ VIEWS</span></div>
+            <h3>DTC Hyper-Growth System</h3>
+            <p>Creator-led short-form engine and frictionless bundle CRO architecture.</p>
+          </div>
+        </article>
+
+        <article class="project-card featured" data-reveal>
+          <div class="project-visual" style="background: radial-gradient(circle at 60% 50%, rgba(0,240,255,0.24), #08090f 70%);">
+            <div class="project-visual-art" style="display:flex;align-items:center;justify-content:center;">
+              <svg width="160" height="160" viewBox="0 0 160 160" fill="none">
+                <path d="M25 110 L60 72 L92 90 L135 42" stroke="#00F0FF" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="135" cy="42" r="6" fill="#00F0FF"/>
+                <line x1="25" y1="125" x2="135" y2="125" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+              </svg>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta"><span>NEXUS FINTECH</span><span>140K SIGNUPS</span></div>
+            <h3>Next-Gen Wealth Onboarding</h3>
+            <p>3D brand identity and high-trust mobile onboarding funnel with -48% CAC.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 08. RESULTS & ACHIEVEMENTS -->
+    <section id="results">
+      <div class="kicker" data-reveal>08 // MEASURABLE IMPACT</div>
+      <h2 class="section-title" data-reveal>Numbers That <span class="accent-text">Speak</span></h2>
+
+      <div class="stats-grid">
+        <div class="stat-card" data-reveal>
+          <div class="stat-num" data-target="340" data-suffix="%+">0%+</div>
+          <div class="stat-lbl">Average Client ROAS</div>
+          <div class="stat-sub">Across Meta, Google &amp; TikTok campaigns</div>
+        </div>
+        <div class="stat-card" data-reveal>
+          <div class="stat-num" data-target="120" data-suffix="M+">0M+</div>
+          <div class="stat-lbl">Impressions Engineered</div>
+          <div class="stat-sub">Paid &amp; organic cultural reach</div>
+        </div>
+        <div class="stat-card" data-reveal>
+          <div class="stat-num" data-target="48" data-suffix="+">0+</div>
+          <div class="stat-lbl">Brands Scaled Globally</div>
+          <div class="stat-sub">D2C, SaaS, Fintech &amp; Luxury</div>
+        </div>
+        <div class="stat-card" data-reveal>
+          <div class="stat-num" data-target="4.8" data-decimals="1" data-suffix="x">0.0x</div>
+          <div class="stat-lbl">Avg. Conversion Lift</div>
+          <div class="stat-sub">Post 3D flagship &amp; CRO overhaul</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09. TESTIMONIALS -->
+    <section id="testimonials">
+      <div class="kicker" data-reveal>09 // CLIENT VOICES</div>
+      <h2 class="section-title" data-reveal>Trusted by <span class="accent-text">Category Leaders</span></h2>
+
+      <div class="glass-panel quote-stage" data-reveal>
+        <p class="quote-text" id="quote-text">
+          “DIGISHEERAN didn’t just run ads—they rebuilt our entire digital presence into a 3D experience that tripled our conversion rate in 60 days.”
+        </p>
+        <div class="quote-author" id="quote-author">Elena Vance — CMO, Aetherix Audio</div>
+        <div class="quote-controls">
+          <button class="quote-btn" id="quote-prev" aria-label="Previous testimonial">←</button>
+          <button class="quote-btn" id="quote-next" aria-label="Next testimonial">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. CONTACT SECTION -->
+    <section id="contact">
+      <div class="kicker" data-reveal>10 // INITIATE GROWTH</div>
+      <h2 class="section-title" data-reveal>Ready to Build <span class="accent-text">Something Iconic?</span></h2>
+
+      <div class="contact-grid">
+        <div data-reveal>
+          <p class="lead">
+            Tell us where your brand is headed. DG Shiran and the DIGISHEERAN team will audit your current funnel and reply with a tailored 3D + growth roadmap.
+          </p>
+
+          <div class="contact-info-list">
+            <div class="contact-chip" data-copy="hello@digisheeran.com">
+              <div>
+                <small>Direct Email (Click to Copy)</small>
+                <span>hello@digisheeran.com</span>
+              </div>
+              <span style="color:var(--accent);font-family:var(--font-mono);font-size:11px;">COPY</span>
+            </div>
+
+            <div class="contact-chip" data-copy="DG Shiran — DIGISHEERAN">
+              <div>
+                <small>Founder &amp; Principal</small>
+                <span>DG Shiran</span>
+              </div>
+              <span style="color:var(--accent);font-family:var(--font-mono);font-size:11px;">STUDIO</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="glass-panel contact-form" id="inquiry-form" data-reveal>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="c-name">Your Name</label>
+              <input id="c-name" name="name" type="text" placeholder="Alex Rivera" required />
+            </div>
+            <div class="form-group">
+              <label for="c-email">Work Email</label>
+              <input id="c-email" name="email" type="email" placeholder="alex@brand.com" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Services Needed</label>
+            <div class="pill-group">
+              <button type="button" class="pill-btn">Performance Marketing</button>
+              <button type="button" class="pill-btn">3D Web Flagship</button>
+              <button type="button" class="pill-btn">Brand Identity</button>
+              <button type="button" class="pill-btn">SEO &amp; Content</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="c-budget">Monthly Growth Budget</label>
+            <select id="c-budget" name="budget">
+              <option value="$5k - $15k">$5,000 – $15,000 / mo</option>
+              <option value="$15k - $40k">$15,000 – $40,000 / mo</option>
+              <option value="$40k+">$40,000+ / mo</option>
+              <option value="project">One-Time 3D Flagship Build</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="c-brief">Project Brief</label>
+            <textarea id="c-brief" name="brief" rows="3" placeholder="Tell us about your goals, timeline, and vision..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width:100%;">Launch Project Brief →</button>
+          <div class="form-feedback" id="form-feedback"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 11. FOOTER -->
+  <footer id="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a href="#hero" class="brand-mark" style="margin-bottom:16px;"><span class="dot"></span>DIGISHEERAN</a>
+        <p class="lead" style="font-size:14px;max-width:34ch;">
+          A futuristic 3D digital marketing &amp; creative growth agency founded by DG Shiran.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <a href="#about">About Us</a>
+        <a href="#services">Services</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#process">Process</a>
+      </div>
+      <div class="footer-col">
+        <h4>Showcase</h4>
+        <a href="#why-us">Why Choose Us</a>
+        <a href="#work">Portfolio</a>
+        <a href="#results">Results</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="#contact">Instagram</a>
+        <a href="#contact">LinkedIn</a>
+        <a href="#contact">X / Twitter</a>
+        <a href="#contact">Behance</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 DIGISHEERAN (D-I-G-I-S-H-E-E-R-A-N). Founded by DG Shiran.</span>
+      <button id="back-to-top" class="btn-magnetic">Return to Orbit ↑</button>
+    </div>
+
+    <div class="footer-watermark" aria-hidden="true">DIGISHEERAN</div>
+  </footer>
+
+  <!-- Case Study Modal -->
+  <div id="case-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="glass-panel modal-box">
+      <button class="modal-close" aria-label="Close modal">✕</button>
+      <p class="kicker" id="modal-cat"></p>
+      <h3 id="modal-title" style="font-size: clamp(26px, 3vw, 40px); margin-bottom: 12px;"></h3>
+      <p class="lead" id="modal-summary" style="font-size:15px;"></p>
+
+      <div class="modal-metrics" id="modal-metrics"></div>
+
+      <h4 style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.2em;color:var(--accent);margin-bottom:8px;">THE CHALLENGE</h4>
+      <p class="lead" id="modal-challenge" style="font-size:14px;margin-bottom:20px;"></p>
+
+      <h4 style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.2em;color:var(--accent);margin-bottom:8px;">DIGISHEERAN EXECUTION</h4>
+      <p class="lead" id="modal-execution" style="font-size:14px;"></p>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast"></div>
+
+  <!-- GSAP, ScrollTrigger & Lenis -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
